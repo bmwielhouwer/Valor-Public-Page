@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Temporary neutral palette (navy, warm gray, off-white).
+ * Replace these values with the new logo colors. Components must only
+ * reference these variables, never hard-coded colors.
+ */
+:root {
+  --color-primary: #1f2f4a;      /* navy */
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #6b6259;    /* warm gray */
+  --color-accent: #b5893f;       /* muted gold placeholder */
+  --color-bg: #faf8f4;           /* off-white */
+  --color-surface: #ffffff;
+  --color-text: #1c1c1c;
+  --color-muted: #5c5650;
+  --color-border: #ddd6cc;
+  --color-focus: #1f6feb;
+
+  --font-heading: var(--font-heading-face), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-body-face), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Expose tokens to Tailwind utilities (bg-primary, text-muted, font-heading, ...). */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-contrast: var(--color-primary-contrast);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-focus: var(--color-focus);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Visible focus styles everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
