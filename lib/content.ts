@@ -317,7 +317,7 @@ export const TEAM: TeamMember[] = [
   {
     slug: "brian-wielhouwer",
     name: "Brian Wielhouwer",
-    titles: t("General Intern (BSW student)"),
+    titles: t("General Therapy Intern (BSW student)"),
   },
 ];
 
