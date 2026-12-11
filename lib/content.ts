@@ -115,44 +115,103 @@ export const INSURANCE = {
   medicaid: "If Medicaid is primary or secondary, sessions are billed as self-pay.",
 } as const;
 
+/** "a, b, and c" */
+export function joinList(items: readonly string[]): string {
+  if (items.length < 3) return items.join(" and ");
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+/** One-line insurance summary used on service pages. */
+export const INSURANCE_LINE = `We accept ${joinList(INSURANCE.accepted)}. Self-pay rates are also available.`;
+
 /* ------------------------------------------------------------------ */
 /* Services                                                            */
 /* ------------------------------------------------------------------ */
 
-export type ServiceId = "emdr" | "cbt" | "tfcbt" | "medication" | "telehealth" | "equine";
+/** Services that have their own page under /services. */
+export type ServiceSlug =
+  | "emdr"
+  | "cbt"
+  | "medication-management"
+  | "telehealth"
+  | "equine-assisted-psychotherapy";
 
-/** One-sentence service descriptions, shared by the home and audience pages. */
-export const SERVICES: Record<ServiceId, { title: string; text: string; equine?: boolean }> = {
-  emdr: {
-    title: "EMDR",
-    text: "A structured therapy that helps the mind process traumatic memories so they feel less overwhelming.",
-  },
-  cbt: {
-    title: "Cognitive Behavioral Therapy",
-    text: "Practical work on the thoughts and patterns that keep trauma symptoms in place.",
-  },
-  tfcbt: {
-    title: "Trauma-Focused CBT",
-    text: "A structured form of CBT that builds coping skills and works through traumatic memories step by step.",
-  },
-  medication: {
-    title: "Medication Management",
-    text: "Medication evaluation and follow-up with our psychiatric nurse practitioner.",
-  },
-  telehealth: {
-    title: "Telehealth",
-    text: "Sessions from home for clients anywhere in North Carolina.",
-  },
-  equine: {
-    title: "Equine-Assisted Psychotherapy",
-    text: "Ground-based sessions with a licensed therapist and an equine specialist. No riding involved.",
-    equine: true,
-  },
+export type Service = {
+  slug: ServiceSlug;
+  name: string;
+  /** Lowercase form for running text, e.g. "Learn more about telehealth". */
+  short: string;
+  summary: string;
+  equine?: boolean;
 };
 
-/** Services for a list of ids, with equine entries dropped when SHOW_EQUINE is false. */
-export function servicesFor(ids: ServiceId[]) {
-  return ids.map((id) => SERVICES[id]).filter((s) => SHOW_EQUINE || !s.equine);
+const ALL_SERVICES: Service[] = [
+  {
+    slug: "emdr",
+    name: "EMDR",
+    short: "EMDR",
+    summary:
+      "A structured therapy that helps the mind process traumatic memories so they feel less overwhelming.",
+  },
+  {
+    slug: "cbt",
+    name: "Cognitive Behavioral Therapy",
+    short: "CBT",
+    summary: "Practical work on the thoughts and patterns that keep trauma symptoms in place.",
+  },
+  {
+    slug: "medication-management",
+    name: "Medication Management",
+    short: "medication management",
+    summary: "Medication evaluation and follow-up with our psychiatric nurse practitioner.",
+  },
+  {
+    slug: "telehealth",
+    name: "Telehealth",
+    short: "telehealth",
+    summary: "Sessions from home for clients anywhere in North Carolina.",
+  },
+  {
+    slug: "equine-assisted-psychotherapy",
+    name: "Equine-Assisted Psychotherapy",
+    short: "equine-assisted psychotherapy",
+    summary:
+      "Ground-based sessions with a licensed therapist and an equine specialist. No riding involved.",
+    equine: true,
+  },
+];
+
+/** Every service with a page. The equine service is dropped when SHOW_EQUINE is false. */
+export const SERVICES: Service[] = ALL_SERVICES.filter((s) => SHOW_EQUINE || !s.equine);
+
+export function getService(slug: ServiceSlug): Service | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+export function serviceHref(slug: ServiceSlug): string {
+  return `/services/${slug}`;
+}
+
+/** Cards used on the home and audience pages. TF-CBT has no page of its own and links to CBT. */
+export type ServiceCardId = ServiceSlug | "tfcbt";
+
+export type ServiceCard = { title: string; short: string; text: string; href: string };
+
+export function serviceCards(ids: ServiceCardId[]): ServiceCard[] {
+  return ids.flatMap((id): ServiceCard[] => {
+    if (id === "tfcbt") {
+      return [
+        {
+          title: "Trauma-Focused CBT",
+          short: "trauma-focused CBT",
+          text: "A structured form of CBT that builds coping skills and works through traumatic memories step by step.",
+          href: serviceHref("cbt"),
+        },
+      ];
+    }
+    const s = getService(id);
+    return s ? [{ title: s.name, short: s.short, text: s.summary, href: serviceHref(s.slug) }] : [];
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -191,6 +250,8 @@ export type TeamMember = {
   slug: Slug;
   /** Audience pages that list this clinician under "Clinicians who focus on this work". */
   audiences?: AudienceId[];
+  /** Services this member provides. Telehealth is derived from offices, not listed here. */
+  services?: Exclude<ServiceSlug, "telehealth">[];
   name: string;
   credentials?: string;
   titles: TitleLine[];
@@ -208,6 +269,7 @@ const t = (...lines: string[]): TitleLine[] => lines.map((text) => ({ text }));
 export const TEAM: TeamMember[] = [
   {
     slug: "kenneth-palmer",
+    services: ["emdr", "equine-assisted-psychotherapy"],
     audiences: ["veterans", "first-responders", "survivors"],
     name: "Kenneth Palmer",
     credentials: "MSW, LCSW, PGTC",
@@ -233,6 +295,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "michael-mcclain",
+    services: ["cbt"],
     audiences: ["veterans", "survivors"],
     name: "Michael McClain",
     credentials: "MSW, LCSW",
@@ -252,6 +315,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "bethany-hart",
+    services: ["emdr", "cbt"],
     audiences: ["veterans", "first-responders", "survivors"],
     name: "Bethany Hart",
     credentials: "MSW, LCSW",
@@ -274,7 +338,7 @@ export const TEAM: TeamMember[] = [
     audiences: ["veterans", "first-responders"],
     name: "Todd Erler",
     credentials: "MSW, LCSWA",
-    titles: t("Clinical Therapist"),
+    titles: t("Clinical Therapist", "Jacksonville Site Supervisor"),
     offices: ["grantsboro", "jacksonville", "telehealth"],
     ages: "Kids and adults",
     status: "Limited openings",
@@ -291,6 +355,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "danielle-poteat",
+    services: ["cbt"],
     audiences: ["veterans", "first-responders"],
     name: "Danielle Poteat",
     credentials: "MSW, LCSWA",
@@ -326,6 +391,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "rosemary-curry",
+    services: ["medication-management", "equine-assisted-psychotherapy"],
     audiences: ["veterans"],
     name: "Rosemary Curry",
     credentials: "ANP, PMHNP",
@@ -345,6 +411,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "molly-stuelke",
+    services: ["emdr"],
     audiences: ["veterans"],
     name: "Molly Stuelke",
     credentials: "MA, LMFT",
@@ -363,6 +430,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "mckenzie-may",
+    services: ["equine-assisted-psychotherapy"],
     audiences: ["veterans"],
     name: "McKenzie May",
     credentials: "MSW, LCSWA pending",
@@ -400,6 +468,13 @@ export const TEAM: TeamMember[] = [
 
 export function membersFor(audience: AudienceId): TeamMember[] {
   return TEAM.filter((m) => m.audiences?.includes(audience));
+}
+
+/** Clinicians for a service page. Telehealth means any member who offers telehealth. */
+export function membersForService(slug: ServiceSlug): TeamMember[] {
+  if (slug === "telehealth") return TEAM.filter((m) => m.offices?.includes("telehealth"));
+  if (slug === "equine-assisted-psychotherapy" && !SHOW_EQUINE) return [];
+  return TEAM.filter((m) => m.services?.includes(slug));
 }
 
 export function getMember(slug: string): TeamMember | undefined {

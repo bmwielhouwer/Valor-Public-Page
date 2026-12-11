@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { membersFor, type AudienceId, type ServiceId, servicesFor } from "@/lib/content";
+import { membersFor, type AudienceId, type ServiceCardId } from "@/lib/content";
 import AppointmentButton from "./AppointmentButton";
 import PhoneLink from "./PhoneLink";
+import ServiceCards from "./ServiceCards";
 import TeamCard from "./TeamCard";
 
 /** A content section on an audience page. */
@@ -24,17 +25,8 @@ export function AudienceSection({
   );
 }
 
-export function ServiceList({ ids }: { ids: ServiceId[] }) {
-  return (
-    <ul className="grid gap-4 sm:grid-cols-2">
-      {servicesFor(ids).map((s) => (
-        <li key={s.title} className="rounded-lg border border-border bg-surface p-5">
-          <h3 className="text-lg font-bold text-primary">{s.title}</h3>
-          <p className="mt-2 text-base text-text">{s.text}</p>
-        </li>
-      ))}
-    </ul>
-  );
+export function ServiceList({ ids }: { ids: ServiceCardId[] }) {
+  return <ServiceCards ids={ids} />;
 }
 
 /** Shared layout: H1, intro, sections, clinician grid, closing band. */

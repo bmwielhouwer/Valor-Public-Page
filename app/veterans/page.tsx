@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AudiencePage, { AudienceSection, ServiceList } from "@/components/AudiencePage";
-import { EQUINE_FEE, SERVICE_FIRST_SESSION, SHOW_EQUINE, VETERAN_GRANT } from "@/lib/content";
+import GrantCallout from "@/components/GrantCallout";
+import { SERVICE_FIRST_SESSION } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Therapy for Veterans and Military Families",
@@ -45,23 +46,10 @@ export default function Page() {
         </dl>
       </AudienceSection>
 
-      {SHOW_EQUINE ? (
-        <section
-          aria-labelledby="grant-heading"
-          className="mt-14 rounded-lg border-l-4 border-accent bg-surface p-6"
-        >
-          <h2 id="grant-heading" className="text-2xl font-bold text-primary">
-            {VETERAN_GRANT.title}
-          </h2>
-          <p className="mt-3 text-lg text-text">{VETERAN_GRANT.text}</p>
-          <p className="mt-3 text-text">
-            The {EQUINE_FEE.amount} {EQUINE_FEE.label} is waived for VA Community Care clients.
-          </p>
-        </section>
-      ) : null}
+      <GrantCallout className="mt-14" />
 
       <AudienceSection id="help" title="How we help">
-        <ServiceList ids={["emdr", "cbt", "tfcbt", "medication", "telehealth"]} />
+        <ServiceList ids={["emdr", "cbt", "tfcbt", "medication-management", "telehealth"]} />
       </AudienceSection>
     </AudiencePage>
   );

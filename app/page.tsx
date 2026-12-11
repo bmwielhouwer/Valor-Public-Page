@@ -5,6 +5,7 @@ import AppointmentButton from "@/components/AppointmentButton";
 import Crest from "@/components/Crest";
 import OfficeLink from "@/components/OfficeLink";
 import PhoneLink from "@/components/PhoneLink";
+import ServiceCards from "@/components/ServiceCards";
 import {
   FEES,
   INSURANCE,
@@ -12,7 +13,9 @@ import {
   PRACTICE,
   SHOW_EQUINE,
   VETERAN_GRANT,
-  servicesFor,
+  serviceHref,
+  type ServiceCardId,
+  type ServiceSlug,
 } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -48,7 +51,13 @@ const AUDIENCES = [
   },
 ];
 
-const SERVICES = servicesFor(["emdr", "cbt", "medication", "telehealth", "equine"]);
+const HOME_SERVICES: ServiceCardId[] = [
+  "emdr",
+  "cbt",
+  "medication-management",
+  "telehealth",
+  "equine-assisted-psychotherapy",
+];
 
 /** Card fill that contrasts with the section it sits in. */
 const alt = (tone: "bg" | "surface") => (tone === "bg" ? "bg-surface" : "bg-bg");
@@ -85,9 +94,11 @@ function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
 
 export default function Home() {
   const officeNames = listOfNames(OFFICE_LIST.map((o) => o.name));
-  const therapies = SHOW_EQUINE
-    ? "EMDR, CBT, and equine-assisted psychotherapy"
-    : "EMDR and CBT";
+  const heroLink = (slug: ServiceSlug, text: string) => (
+    <Link href={serviceHref(slug)} className="text-dark-text underline underline-offset-2 hover:decoration-2">
+      {text}
+    </Link>
+  );
   const militaryFee = FEES.find((f) => f.note)?.note;
 
   const sections: { id: string; render: (tone: "bg" | "surface") => ReactNode }[] = [
@@ -115,19 +126,11 @@ export default function Home() {
       render: (tone) => (
         <Section id="help" tone={tone}>
           <SectionHeading id="help">How we help</SectionHeading>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => (
-              <li key={s.title} className={`flex flex-col rounded-lg border border-border p-6 ${alt(tone)}`}>
-                <h3 id={`svc-${i}`} className="text-xl font-bold text-primary">
-                  {s.title}
-                </h3>
-                <p className="mt-3 flex-1 text-text">{s.text}</p>
-                <Link href="/services" aria-describedby={`svc-${i}`} className={cardLink}>
-                  About our services
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ServiceCards
+            ids={HOME_SERVICES}
+            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            cardClassName={alt(tone)}
+          />
         </Section>
       ),
     },
@@ -259,8 +262,13 @@ export default function Home() {
               Trauma therapy for veterans, first responders, and survivors in eastern North Carolina
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-dark-muted">
-              Specialized trauma therapy, including {therapies}, in {officeNames}, and by telehealth
-              across North Carolina.
+              Specialized trauma therapy, including {heroLink("emdr", "EMDR")}
+              {SHOW_EQUINE ? ", " : " and "}
+              {heroLink("cbt", "CBT")}
+              {SHOW_EQUINE ? (
+                <>, and {heroLink("equine-assisted-psychotherapy", "equine-assisted psychotherapy")}</>
+              ) : null}
+              , in {officeNames}, and by {heroLink("telehealth", "telehealth")} across North Carolina.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
               <AppointmentButton variant="accent" />
