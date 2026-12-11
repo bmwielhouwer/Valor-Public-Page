@@ -7,7 +7,7 @@ import OfficeLink from "./OfficeLink";
 
 const LEGAL_LINKS = [
   { href: "/privacy-practices", label: "Notice of Privacy Practices" },
-  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/privacy", label: "Website Privacy Policy" },
   { href: "/accessibility", label: "Accessibility" },
 ];
 

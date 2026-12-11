@@ -55,6 +55,8 @@ export function isPhysicalOffice(id: OfficeId): id is PhysicalOfficeId {
 /* ------------------------------------------------------------------ */
 
 export const PRACTICE = {
+  name: "Valor Horses for Heroes",
+  legalName: "Valor Horses for Heroes, PLLC",
   phone: { display: "252-631-8150", tel: "tel:+12526318150", label: "Call or text" },
   fax: "252-458-2265",
   hours: {

@@ -21,6 +21,7 @@
   --color-dark-muted: #a8a59d;     /* muted silver: secondary text on dark */
   --color-border: #ddd6cc;
   --color-focus: #7a6233;          /* focus ring on light backgrounds */
+  --color-highlight: #f3e7c9;      /* light brass tint: marks blanks to fill in */
 
   --font-heading: var(--font-heading-face), Georgia, "Times New Roman", serif;
   --font-body: var(--font-body-face), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -47,6 +48,7 @@
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
   --color-focus: var(--color-focus);
+  --color-highlight: var(--color-highlight);
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
 }
@@ -99,5 +101,21 @@ h4 {
 @media (max-width: 767px) {
   body:has(.quick-exit) {
     padding-bottom: 4rem;
+  }
+}
+
+/* Printing: show only the page content. */
+@media print {
+  body > header,
+  body > footer,
+  .quick-exit,
+  .print-hide {
+    display: none !important;
+  }
+  body {
+    background: var(--color-surface);
+  }
+  main {
+    padding: 0 !important;
   }
 }
