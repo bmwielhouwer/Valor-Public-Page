@@ -80,3 +80,17 @@ h4 {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/*
+ * The crest JPEG has a faint vignette (edges render ~#070707-#090909 vs the
+ * #050505 band). Fade the outer 3% so it blends with no visible box.
+ * The artwork sits inside that margin.
+ */
+.crest-blend {
+  --crest-fade: linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+    linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+  -webkit-mask-image: var(--crest-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--crest-fade);
+  mask-composite: intersect;
+}

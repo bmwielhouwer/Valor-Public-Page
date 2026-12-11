@@ -17,7 +17,7 @@ export default function Crest({
       height={size}
       preload={preload}
       sizes={`${size}px`}
-      className={className}
+      className={`crest-blend ${className}`}
     />
   );
 }
