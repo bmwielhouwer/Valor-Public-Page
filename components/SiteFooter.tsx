@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Crest from "./Crest";
-import { FAX_DISPLAY, OFFICE_CITIES, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { OFFICE_LIST } from "@/lib/content";
+import { FAX_DISPLAY, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import OfficeLink from "./OfficeLink";
 
 const LEGAL_LINKS = [
   { href: "/privacy-practices", label: "Notice of Privacy Practices" },
@@ -47,9 +49,12 @@ export default function SiteFooter() {
         </div>
         <div>
           <h2 className="font-heading text-lg font-bold">Offices</h2>
-          <ul className="mt-3 space-y-1">
-            {OFFICE_CITIES.map((city) => (
-              <li key={city}>{city}</li>
+          <ul className="mt-3 space-y-3">
+            {OFFICE_LIST.map((office) => (
+              <li key={office.id}>
+                <span className="block font-semibold">{office.name}</span>
+                <OfficeLink office={office} />
+              </li>
             ))}
           </ul>
         </div>

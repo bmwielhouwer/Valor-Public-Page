@@ -14,9 +14,3 @@ export const NAV_ITEMS = [
   { href: "/locations", label: "Locations" },
   { href: "/fees-insurance", label: "Fees & Insurance" },
 ] as const;
-
-export const OFFICE_CITIES = [
-  "Grantsboro, NC",
-  "Jacksonville, NC",
-  "Morganton, NC",
-] as const;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AppointmentButton from "@/components/AppointmentButton";
 import TeamCard from "@/components/TeamCard";
-import { ANIMALS, PEOPLE } from "@/lib/team";
+import { ANIMALS, PEOPLE } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Team" };
 

@@ -1,5 +1,12 @@
 import Image from "next/image";
-import { photoFor, type TeamMember } from "@/lib/team";
+import {
+  isPhysicalOffice,
+  OFFICES,
+  photoFor,
+  TELEHEALTH_LABEL,
+  type TeamMember,
+} from "@/lib/content";
+import OfficeLink from "./OfficeLink";
 
 export default function TeamCard({
   member,
@@ -26,6 +33,22 @@ export default function TeamCard({
         {member.role ? (
           <p className="mt-1 font-semibold text-accent-text">{member.role}</p>
         ) : null}
+        {member.offices?.length ? (
+          <p className="mt-2 text-sm text-text">
+            <span className="sr-only">Offices: </span>
+            {member.offices.map((id, i) => (
+              <span key={id}>
+                {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                {isPhysicalOffice(id) ? (
+                  <OfficeLink office={OFFICES[id]} show="name" className="text-accent-text" />
+                ) : (
+                  TELEHEALTH_LABEL
+                )}
+              </span>
+            ))}
+          </p>
+        ) : null}
+        {member.status ? <p className="mt-1 text-sm text-muted">{member.status}</p> : null}
         {member.bio ? (
           <p className="mt-3 text-muted">{member.bio}</p>
         ) : (
