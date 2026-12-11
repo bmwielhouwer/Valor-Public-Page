@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/lib/site";
 import AppointmentButton from "./AppointmentButton";
+import Crest from "./Crest";
 import PhoneLink from "./PhoneLink";
 
 export default function SiteHeader() {
@@ -28,45 +29,30 @@ export default function SiteHeader() {
   }, [open]);
 
   const linkClass = (href: string) =>
-    `inline-flex min-h-11 items-center rounded px-2 py-2 text-text hover:text-primary hover:underline underline-offset-4 ${
-      pathname === href ? "font-semibold text-primary underline" : ""
+    `inline-flex min-h-11 items-center rounded px-2 py-2 text-dark-text hover:underline underline-offset-4 ${
+      pathname === href ? "font-semibold underline decoration-accent decoration-2" : ""
     }`;
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="on-dark border-b border-accent bg-dark text-dark-text">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-primary"
+          className="inline-flex min-h-11 items-center gap-3 font-heading text-lg font-bold text-dark-text sm:text-xl"
         >
+          <Crest size={56} preload className="h-14 w-14 shrink-0" />
           Valor Horses for Heroes
         </Link>
 
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={linkClass(item.href)}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="hidden items-center gap-4 xl:flex">
-          <PhoneLink />
-          <AppointmentButton />
+        <div className="hidden items-center gap-6 xl:flex">
+          <PhoneLink onDark className="whitespace-nowrap" />
+          <AppointmentButton variant="accent" className="whitespace-nowrap" />
         </div>
 
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-border px-3 font-semibold text-primary xl:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-dark-muted px-3 font-semibold text-dark-text xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -90,11 +76,27 @@ export default function SiteHeader() {
         </button>
       </div>
 
+      <nav aria-label="Primary" className="hidden border-t border-dark-muted/30 xl:block">
+        <ul className="mx-auto flex max-w-7xl items-center gap-2 px-2 py-1">
+          {NAV_ITEMS.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className={`${linkClass(item.href)} whitespace-nowrap`}
+                aria-current={pathname === item.href ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div
         id="mobile-menu"
         ref={menuRef}
         hidden={!open}
-        className="border-t border-border px-4 pb-6 pt-2 xl:hidden"
+        className="border-t border-dark-muted/40 px-4 pb-6 pt-2 xl:hidden"
       >
         <nav aria-label="Primary mobile">
           <ul className="flex flex-col">
@@ -113,8 +115,8 @@ export default function SiteHeader() {
           </ul>
         </nav>
         <div className="mt-4 flex flex-col items-start gap-3">
-          <AppointmentButton />
-          <PhoneLink />
+          <AppointmentButton variant="accent" />
+          <PhoneLink onDark />
         </div>
       </div>
     </header>

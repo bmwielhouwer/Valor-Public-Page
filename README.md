@@ -11,3 +11,11 @@ Next.js (App Router) + TypeScript + Tailwind CSS. **Preview build for owner appr
 npm install
 npm run dev
 ```
+
+## Brand crest
+
+The crest lives at `public/brand/valor-crest.jpg` (1024x1024 JPEG on #050505). After replacing it, regenerate the favicons:
+
+```bash
+npm run icons
+```

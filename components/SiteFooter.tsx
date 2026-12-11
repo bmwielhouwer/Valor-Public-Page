@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Crest from "./Crest";
 import { FAX_DISPLAY, OFFICE_CITIES, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const LEGAL_LINKS = [
@@ -9,7 +10,7 @@ const LEGAL_LINKS = [
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-16 bg-primary text-primary-contrast">
+    <footer className="bg-dark text-dark-text">
       <section
         aria-labelledby="crisis-heading"
         className="border-b-4 border-accent bg-surface text-text"
@@ -30,8 +31,9 @@ export default function SiteFooter() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="on-dark mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
         <div>
+          <Crest size={64} className="mb-4 h-16 w-16" />
           <h2 className="font-heading text-lg font-bold">Contact</h2>
           <ul className="mt-3 space-y-1">
             <li>
@@ -64,7 +66,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <p className="mx-auto max-w-7xl px-4 pb-8 text-sm opacity-80">
+      <p className="mx-auto max-w-7xl px-4 pb-8 text-sm text-dark-muted">
         © 2026 Valor Horses for Heroes. Preview build.
       </p>
     </footer>
