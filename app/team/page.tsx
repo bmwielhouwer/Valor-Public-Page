@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AppointmentButton from "@/components/AppointmentButton";
 import TeamDirectory from "@/components/TeamDirectory";
 
@@ -13,6 +14,14 @@ export default function Page() {
       </p>
       <TeamDirectory />
       <AppointmentButton className="mt-16" />
+      <p className="mt-16 border-t border-border pt-6">
+        <Link
+          href="/in-memoriam"
+          className="inline-flex min-h-6 items-center text-muted underline underline-offset-2 hover:text-primary"
+        >
+          In memory of the animals who served with us
+        </Link>
+      </p>
     </div>
   );
 }
