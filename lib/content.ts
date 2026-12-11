@@ -547,35 +547,40 @@ export const FILTERS: { id: "all" | OfficeId; label: string }[] = [
 /* In Memoriam. Always shown; not controlled by SHOW_EQUINE.           */
 /* ------------------------------------------------------------------ */
 
-export type Memorial = { name: string; born: number; died: number; text: string };
+export type Memorial = { name: string; born: number; died: number; text: string; photo: string };
 
 export const MEMORIAL: Memorial[] = [
   {
     name: "Angel",
+    photo: "/memorial/angel.jpg",
     born: 2010,
     died: 2026,
     text: "Ken's therapy dog, Angel sat beside clients through some of the hardest moments of trauma work. Her calm presence made difficult sessions feel safer.",
   },
   {
     name: "Onyx",
+    photo: "/memorial/onyx.jpg",
     born: 2004,
     died: 2022,
     text: "One of the practice's first three horses, Onyx served in therapy sessions and riding lessons and helped lay the foundation for the work that followed.",
   },
   {
     name: "Red",
+    photo: "/memorial/red.jpg",
     born: 1994,
     died: 2022,
     text: "A former nationally ranked reining horse, Red found a second calling as a therapy horse, bringing steadiness and quiet patience to clients.",
   },
   {
     name: "Sunny",
+    photo: "/memorial/sunny.jpg",
     born: 1997,
     died: 2024,
     text: "Sunny came home to Valor in 2020 and became a trusted part of our trauma therapy work.",
   },
   {
     name: "Perry",
+    photo: "/memorial/perry.jpg",
     born: 2004,
     died: 2024,
     text: "A former lesson horse who joined us in retirement, Perry was known for his affectionate and curious nature, and he greeted everyone who came to the barn.",

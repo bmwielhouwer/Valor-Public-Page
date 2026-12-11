@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { MEMORIAL } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -24,6 +25,15 @@ export default function Page() {
               aria-labelledby={`memorial-${m.name.toLowerCase()}`}
               className="h-full rounded-lg border border-border bg-surface p-8"
             >
+              <div className="relative mb-6 aspect-[4/5] overflow-hidden rounded-md bg-bg">
+                <Image
+                  src={m.photo}
+                  alt={`${m.name}, remembered (${m.born} to ${m.died})`}
+                  fill
+                  sizes="(min-width: 1024px) 416px, (min-width: 768px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
               <h2 id={`memorial-${m.name.toLowerCase()}`} className="text-2xl font-bold text-primary">
                 {m.name}
               </h2>
