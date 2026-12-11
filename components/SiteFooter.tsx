@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Crest from "./Crest";
 import CrisisText from "./CrisisText";
-import { OFFICE_LIST } from "@/lib/content";
+import { OFFICE_LIST, PRACTICE } from "@/lib/content";
 import { FAX_DISPLAY, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import OfficeLink from "./OfficeLink";
 
@@ -40,6 +40,15 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>Fax: {FAX_DISPLAY}</li>
+            <li>
+              Email:{" "}
+              <a
+                href={`mailto:${PRACTICE.email}`}
+                className="inline-flex min-h-6 items-center break-all underline underline-offset-2"
+              >
+                {PRACTICE.email}
+              </a>
+            </li>
           </ul>
         </div>
         <div>

@@ -59,6 +59,7 @@ export const PRACTICE = {
   legalName: "Valor Horses for Heroes, PLLC",
   phone: { display: "252-631-8150", tel: "tel:+12526318150", label: "Call or text" },
   fax: "252-458-2265",
+  email: "valorhorsesforheroes@gmail.com",
   hours: {
     days: "Tuesday to Saturday, 9 AM to 6 PM",
     closed: "Closed Sunday and Monday",

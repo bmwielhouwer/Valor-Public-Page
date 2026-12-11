@@ -77,6 +77,18 @@ export function Phone() {
   );
 }
 
+/** The practice email as a mailto: link. */
+export function Email() {
+  return (
+    <a
+      href={`mailto:${PRACTICE.email}`}
+      className="inline-flex min-h-6 items-center break-all underline underline-offset-2 hover:decoration-2"
+    >
+      {PRACTICE.email}
+    </a>
+  );
+}
+
 export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a

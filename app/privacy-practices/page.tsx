@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Blank, ExternalLink, Item, LegalShell, List, P, Phone, Section, Sub } from "@/components/Legal";
+import { Blank, Email, ExternalLink, Item, LegalShell, List, P, Phone, Section, Sub } from "@/components/Legal";
 import OfficeLink from "@/components/OfficeLink";
 import PrintButton from "@/components/PrintButton";
 import { OFFICES, PRACTICE } from "@/lib/content";
@@ -222,7 +222,7 @@ export default function Page() {
             <dt className="inline font-semibold">Phone:</dt> <dd className="inline"><Phone /></dd>
           </div>
           <div>
-            <dt className="inline font-semibold">Email:</dt> <dd className="inline"><Blank>PRACTICE EMAIL</Blank></dd>
+            <dt className="inline font-semibold">Email:</dt> <dd className="inline"><Email /></dd>
           </div>
           <div>
             <dt className="inline font-semibold">Mail:</dt>{" "}
