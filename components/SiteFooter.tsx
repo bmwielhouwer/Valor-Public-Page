@@ -9,7 +9,6 @@ const LEGAL_LINKS = [
   { href: "/privacy-practices", label: "Notice of Privacy Practices" },
   { href: "/privacy", label: "Website Privacy Policy" },
   { href: "/accessibility", label: "Accessibility" },
-  { href: "/in-memoriam", label: "In Memoriam" },
 ];
 
 export default function SiteFooter() {

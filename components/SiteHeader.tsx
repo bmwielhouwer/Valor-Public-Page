@@ -89,6 +89,15 @@ export default function SiteHeader() {
               </Link>
             </li>
           ))}
+          <li className="ml-auto">
+            <Link
+              href="/in-memoriam"
+              className={`${linkClass("/in-memoriam")} whitespace-nowrap`}
+              aria-current={pathname === "/in-memoriam" ? "page" : undefined}
+            >
+              In Memoriam
+            </Link>
+          </li>
         </ul>
       </nav>
 
@@ -112,6 +121,16 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/in-memoriam"
+                className={`${linkClass("/in-memoriam")} w-full text-lg`}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === "/in-memoriam" ? "page" : undefined}
+              >
+                In Memoriam
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="mt-4 flex flex-col items-start gap-3">
