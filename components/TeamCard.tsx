@@ -7,10 +7,13 @@ import StatusBadge from "./StatusBadge";
 export default function TeamCard({
   member,
   className = "",
+  headingLevel = "h2",
 }: {
   member: TeamMember;
   className?: string;
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   const photo = photoFor(member.slug);
   return (
     <li className={`flex flex-col overflow-hidden rounded-lg border border-border bg-surface ${className}`}>
@@ -25,7 +28,7 @@ export default function TeamCard({
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
-        <h2 className="text-base font-bold text-text sm:text-xl">{displayName(member)}</h2>
+        <Heading className="text-base font-bold text-text sm:text-xl">{displayName(member)}</Heading>
         <p className="text-sm text-muted">{titlesFor(member).join(", ")}</p>
         {member.offices?.length ? (
           <OfficeList

@@ -12,6 +12,7 @@ import {
   PRACTICE,
   SHOW_EQUINE,
   VETERAN_GRANT,
+  servicesFor,
 } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -37,42 +38,17 @@ const AUDIENCES = [
     title: "First Responders",
     href: "/first-responders",
     linkText: "Care for first responders",
-    text: "Support for law enforcement, firefighters, EMS, and dispatchers who carry the weight of the job home.",
+    text: "Support for law enforcement officers, firefighters, and EMS. We do not share anything with your department without your written authorization, except where the law requires it.",
   },
   {
     title: "Survivors",
     href: "/survivors",
     linkText: "Care for survivors",
-    text: "Trauma-focused care for survivors of domestic and intimate partner violence and physical or sexual assault.",
+    text: "Trauma-focused care for survivors of domestic and intimate partner violence and physical or sexual assault. You set the pace.",
   },
 ];
 
-const SERVICES = [
-  {
-    title: "EMDR",
-    text: "A structured therapy that helps the mind process traumatic memories so they feel less overwhelming.",
-  },
-  {
-    title: "Cognitive Behavioral Therapy",
-    text: "Practical work on the thoughts and patterns that keep trauma symptoms in place.",
-  },
-  {
-    title: "Medication Management",
-    text: "Medication evaluation and follow-up with our psychiatric nurse practitioner.",
-  },
-  {
-    title: "Telehealth",
-    text: "Sessions from home for clients anywhere in North Carolina.",
-  },
-  ...(SHOW_EQUINE
-    ? [
-        {
-          title: "Equine-Assisted Psychotherapy",
-          text: "Ground-based sessions with a licensed therapist and an equine specialist. No riding involved.",
-        },
-      ]
-    : []),
-];
+const SERVICES = servicesFor(["emdr", "cbt", "medication", "telehealth", "equine"]);
 
 /** Card fill that contrasts with the section it sits in. */
 const alt = (tone: "bg" | "surface") => (tone === "bg" ? "bg-surface" : "bg-bg");

@@ -79,11 +79,14 @@ export const OFFICE_DIRECTIONS: Partial<Record<PhysicalOfficeId, string>> = {
 
 export type FeeLine = { label: string; amount: string; note?: string };
 
+/** First session self-pay rate for military, veterans, and first responders. */
+export const SERVICE_FIRST_SESSION = "$100";
+
 export const FEES: FeeLine[] = [
   {
     label: "New client first session (self-pay)",
     amount: "$150",
-    note: "Military, veterans, and first responders: $100",
+    note: `Military, veterans, and first responders: ${SERVICE_FIRST_SESSION}`,
   },
   { label: "Follow-up session (self-pay)", amount: "$100" },
 ];
@@ -113,6 +116,64 @@ export const INSURANCE = {
 } as const;
 
 /* ------------------------------------------------------------------ */
+/* Services                                                            */
+/* ------------------------------------------------------------------ */
+
+export type ServiceId = "emdr" | "cbt" | "tfcbt" | "medication" | "telehealth" | "equine";
+
+/** One-sentence service descriptions, shared by the home and audience pages. */
+export const SERVICES: Record<ServiceId, { title: string; text: string; equine?: boolean }> = {
+  emdr: {
+    title: "EMDR",
+    text: "A structured therapy that helps the mind process traumatic memories so they feel less overwhelming.",
+  },
+  cbt: {
+    title: "Cognitive Behavioral Therapy",
+    text: "Practical work on the thoughts and patterns that keep trauma symptoms in place.",
+  },
+  tfcbt: {
+    title: "Trauma-Focused CBT",
+    text: "A structured form of CBT that builds coping skills and works through traumatic memories step by step.",
+  },
+  medication: {
+    title: "Medication Management",
+    text: "Medication evaluation and follow-up with our psychiatric nurse practitioner.",
+  },
+  telehealth: {
+    title: "Telehealth",
+    text: "Sessions from home for clients anywhere in North Carolina.",
+  },
+  equine: {
+    title: "Equine-Assisted Psychotherapy",
+    text: "Ground-based sessions with a licensed therapist and an equine specialist. No riding involved.",
+    equine: true,
+  },
+};
+
+/** Services for a list of ids, with equine entries dropped when SHOW_EQUINE is false. */
+export function servicesFor(ids: ServiceId[]) {
+  return ids.map((id) => SERVICES[id]).filter((s) => SHOW_EQUINE || !s.equine);
+}
+
+/* ------------------------------------------------------------------ */
+/* Survivor safety resources                                           */
+/* ------------------------------------------------------------------ */
+
+export const SAFETY_RESOURCES = {
+  emergency: { display: "911", href: "tel:911" },
+  ndvh: {
+    name: "National Domestic Violence Hotline",
+    call: { display: "1-800-799-7233", href: "tel:+18007997233" },
+    text: { display: "88788", keyword: "START", href: "sms:88788?&body=START" },
+  },
+  rainn: {
+    name: "RAINN National Sexual Assault Hotline",
+    call: { display: "1-800-656-4673", href: "tel:+18006564673" },
+  },
+  quickExitUrl: "https://weather.com",
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Team                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -124,8 +185,12 @@ type BioSentence = { text: string; equine?: boolean };
 /** A title line. Equine lines only render when SHOW_EQUINE is true. */
 type TitleLine = { text: string; equine?: boolean };
 
+export type AudienceId = "veterans" | "first-responders" | "survivors";
+
 export type TeamMember = {
   slug: Slug;
+  /** Audience pages that list this clinician under "Clinicians who focus on this work". */
+  audiences?: AudienceId[];
   name: string;
   credentials?: string;
   titles: TitleLine[];
@@ -143,6 +208,7 @@ const t = (...lines: string[]): TitleLine[] => lines.map((text) => ({ text }));
 export const TEAM: TeamMember[] = [
   {
     slug: "kenneth-palmer",
+    audiences: ["veterans", "first-responders", "survivors"],
     name: "Kenneth Palmer",
     credentials: "MSW, LCSW, PGTC",
     titles: t("Founder and Co-owner", "Director of EMDR and Trauma Therapy Services"),
@@ -167,6 +233,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "michael-mcclain",
+    audiences: ["veterans", "survivors"],
     name: "Michael McClain",
     credentials: "MSW, LCSW",
     titles: t("Co-owner", "Director of Cognitive Behavioral Therapy Services"),
@@ -185,6 +252,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "bethany-hart",
+    audiences: ["veterans", "first-responders", "survivors"],
     name: "Bethany Hart",
     credentials: "MSW, LCSW",
     titles: t("Clinical Therapist", "Morganton Site Supervisor"),
@@ -203,6 +271,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "todd-erler",
+    audiences: ["veterans", "first-responders"],
     name: "Todd Erler",
     credentials: "MSW, LCSWA",
     titles: t("Clinical Therapist"),
@@ -222,6 +291,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "danielle-poteat",
+    audiences: ["veterans", "first-responders"],
     name: "Danielle Poteat",
     credentials: "MSW, LCSWA",
     titles: t("Clinical Therapist"),
@@ -256,6 +326,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "rosemary-curry",
+    audiences: ["veterans"],
     name: "Rosemary Curry",
     credentials: "ANP, PMHNP",
     titles: t("Psychiatric Nurse Practitioner (medication management)"),
@@ -274,6 +345,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "molly-stuelke",
+    audiences: ["veterans"],
     name: "Molly Stuelke",
     credentials: "MA, LMFT",
     titles: t("Clinical Therapist"),
@@ -291,6 +363,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "mckenzie-may",
+    audiences: ["veterans"],
     name: "McKenzie May",
     credentials: "MSW, LCSWA pending",
     titles: [{ text: "Clinical Therapy Intern" }, { text: "Equine Specialist", equine: true }],
@@ -324,6 +397,10 @@ export const TEAM: TeamMember[] = [
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
+
+export function membersFor(audience: AudienceId): TeamMember[] {
+  return TEAM.filter((m) => m.audiences?.includes(audience));
+}
 
 export function getMember(slug: string): TeamMember | undefined {
   return TEAM.find((m) => m.slug === slug);
