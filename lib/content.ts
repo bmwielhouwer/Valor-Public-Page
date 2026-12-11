@@ -244,10 +244,14 @@ type BioSentence = { text: string; equine?: boolean };
 /** A title line. Equine lines only render when SHOW_EQUINE is true. */
 type TitleLine = { text: string; equine?: boolean };
 
+export type Role = "therapist" | "prescriber" | "staff";
+
 export type AudienceId = "veterans" | "first-responders" | "survivors";
 
 export type TeamMember = {
   slug: Slug;
+  /** "therapist" appears in clinician grids; "prescriber" gets its own block; "staff" appears only on /team. */
+  role: Role;
   /** Audience pages that list this clinician under "Clinicians who focus on this work". */
   audiences?: AudienceId[];
   /** Services this member provides. Telehealth is derived from offices, not listed here. */
@@ -269,6 +273,7 @@ const t = (...lines: string[]): TitleLine[] => lines.map((text) => ({ text }));
 export const TEAM: TeamMember[] = [
   {
     slug: "kenneth-palmer",
+    role: "therapist",
     services: ["emdr", "equine-assisted-psychotherapy"],
     audiences: ["veterans", "first-responders", "survivors"],
     name: "Kenneth Palmer",
@@ -295,8 +300,9 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "michael-mcclain",
+    role: "therapist",
     services: ["cbt"],
-    audiences: ["veterans", "survivors"],
+    audiences: ["veterans", "first-responders", "survivors"],
     name: "Michael McClain",
     credentials: "MSW, LCSW",
     titles: t("Co-owner", "Director of Cognitive Behavioral Therapy Services"),
@@ -315,6 +321,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "bethany-hart",
+    role: "therapist",
     services: ["emdr", "cbt"],
     audiences: ["veterans", "first-responders", "survivors"],
     name: "Bethany Hart",
@@ -335,6 +342,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "todd-erler",
+    role: "therapist",
     audiences: ["veterans", "first-responders"],
     name: "Todd Erler",
     credentials: "MSW, LCSWA",
@@ -355,6 +363,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "danielle-poteat",
+    role: "therapist",
     services: ["cbt"],
     audiences: ["veterans", "first-responders"],
     name: "Danielle Poteat",
@@ -371,6 +380,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "jacobia-evans",
+    role: "therapist",
     name: "Jacobia Evans",
     credentials: "LCMHC",
     titles: t("Clinical Therapist"),
@@ -391,7 +401,8 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "rosemary-curry",
-    services: ["medication-management", "equine-assisted-psychotherapy"],
+    role: "prescriber",
+    services: ["medication-management"],
     audiences: ["veterans"],
     name: "Rosemary Curry",
     credentials: "ANP, PMHNP",
@@ -411,6 +422,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "molly-stuelke",
+    role: "therapist",
     services: ["emdr"],
     audiences: ["veterans"],
     name: "Molly Stuelke",
@@ -430,6 +442,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "mckenzie-may",
+    role: "therapist",
     services: ["equine-assisted-psychotherapy"],
     audiences: ["veterans"],
     name: "McKenzie May",
@@ -447,16 +460,19 @@ export const TEAM: TeamMember[] = [
   },
   {
     slug: "jessica-brandau",
+    role: "staff",
     name: "Jessica Brandau",
     titles: t("Practice Manager", "General Therapy Intern (BSW student)"),
   },
   {
     slug: "lukas-weygoldt",
+    role: "staff",
     name: "Lukas Weygoldt",
     titles: t("General Therapy Intern (MSW student)"),
   },
   {
     slug: "brian-wielhouwer",
+    role: "staff",
     name: "Brian Wielhouwer",
     titles: t("General Therapy Intern (BSW student)"),
   },
@@ -470,11 +486,25 @@ export function membersFor(audience: AudienceId): TeamMember[] {
   return TEAM.filter((m) => m.audiences?.includes(audience));
 }
 
-/** Clinicians for a service page. Telehealth means any member who offers telehealth. */
+/**
+ * Clinicians included on a service page, therapists and prescribers alike.
+ * Telehealth means any clinician whose offices include Telehealth.
+ * Pages split the result with splitByRole.
+ */
 export function membersForService(slug: ServiceSlug): TeamMember[] {
-  if (slug === "telehealth") return TEAM.filter((m) => m.offices?.includes("telehealth"));
   if (slug === "equine-assisted-psychotherapy" && !SHOW_EQUINE) return [];
+  if (slug === "telehealth") {
+    return TEAM.filter((m) => m.role !== "staff" && m.offices?.includes("telehealth"));
+  }
   return TEAM.filter((m) => m.services?.includes(slug));
+}
+
+/** Therapists go in clinician grids; prescribers get their own Medication management block. */
+export function splitByRole(members: TeamMember[]) {
+  return {
+    therapists: members.filter((m) => m.role === "therapist"),
+    prescribers: members.filter((m) => m.role === "prescriber"),
+  };
 }
 
 export function getMember(slug: string): TeamMember | undefined {

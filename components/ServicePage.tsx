@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { membersForService, type ServiceSlug } from "@/lib/content";
+import { membersForService, splitByRole, type ServiceSlug } from "@/lib/content";
 import AppointmentButton from "./AppointmentButton";
 import PhoneLink from "./PhoneLink";
+import PrescriberBlock from "./PrescriberBlock";
 import TeamCard from "./TeamCard";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -28,6 +29,7 @@ export default function ServicePage({
   whatToExpect,
   cost,
   extra,
+  prescriberIsProvider = false,
 }: {
   slug: ServiceSlug;
   title: string;
@@ -37,8 +39,12 @@ export default function ServicePage({
   cost: ReactNode;
   /** Optional content after the cost section, such as the grant callout. */
   extra?: ReactNode;
+  /** Medication management only: the prescriber is the main provider and fills the grid. */
+  prescriberIsProvider?: boolean;
 }) {
-  const members = membersForService(slug);
+  const { therapists, prescribers } = splitByRole(membersForService(slug));
+  const grid = prescriberIsProvider ? prescribers : therapists;
+  const block = prescriberIsProvider ? [] : prescribers;
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 md:pt-14">
@@ -64,7 +70,7 @@ export default function ServicePage({
             Clinicians who provide this
           </h2>
           <ul className="mt-8 flex flex-wrap gap-4 sm:gap-6">
-            {members.map((m) => (
+            {grid.map((m) => (
               <TeamCard
                 key={m.slug}
                 member={m}
@@ -74,6 +80,7 @@ export default function ServicePage({
             ))}
           </ul>
         </section>
+        <PrescriberBlock members={block} />
 
         <div className="max-w-3xl">
           <Section id="cost" title="Cost and insurance">

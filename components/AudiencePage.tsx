@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { membersFor, type AudienceId, type ServiceCardId } from "@/lib/content";
+import { membersFor, splitByRole, type AudienceId, type ServiceCardId } from "@/lib/content";
 import AppointmentButton from "./AppointmentButton";
 import PhoneLink from "./PhoneLink";
+import PrescriberBlock from "./PrescriberBlock";
 import ServiceCards from "./ServiceCards";
 import TeamCard from "./TeamCard";
 
@@ -41,7 +42,7 @@ export default function AudiencePage({
   intro: ReactNode;
   children: ReactNode;
 }) {
-  const members = membersFor(audience);
+  const { therapists, prescribers } = splitByRole(membersFor(audience));
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 md:pt-16">
@@ -56,7 +57,7 @@ export default function AudiencePage({
             Clinicians who focus on this work
           </h2>
           <ul className="mt-8 flex flex-wrap gap-4 sm:gap-6">
-            {members.map((m) => (
+            {therapists.map((m) => (
               <TeamCard
                 key={m.slug}
                 member={m}
@@ -66,6 +67,7 @@ export default function AudiencePage({
             ))}
           </ul>
         </section>
+        <PrescriberBlock members={prescribers} />
       </div>
 
       <section aria-labelledby="next-step-heading" className="on-dark border-t-2 border-accent bg-dark">

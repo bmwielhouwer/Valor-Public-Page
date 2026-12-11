@@ -13,6 +13,7 @@ export default function Page() {
   return (
     <ServicePage
       slug="medication-management"
+      prescriberIsProvider
       title="Medication management"
       intro={
         <p>
