@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Crest from "./Crest";
+import CrisisText from "./CrisisText";
 import { OFFICE_LIST } from "@/lib/content";
 import { FAX_DISPLAY, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import OfficeLink from "./OfficeLink";
@@ -22,13 +23,7 @@ export default function SiteFooter() {
             Crisis support
           </h2>
           <p className="mt-2 max-w-3xl">
-            If you are in crisis, call or text{" "}
-            <a href="tel:988" className="inline-flex min-h-6 min-w-6 items-center justify-center font-bold underline underline-offset-2">988</a>.
-            Veterans: dial 988 then press 1, or text{" "}
-            <a href="sms:838255" className="inline-flex min-h-6 min-w-6 items-center justify-center font-bold underline underline-offset-2">838255</a>.
-            In an emergency, call{" "}
-            <a href="tel:911" className="inline-flex min-h-6 min-w-6 items-center justify-center font-bold underline underline-offset-2">911</a>.
-            Valor Horses for Heroes is not a crisis service.
+            <CrisisText />
           </p>
         </div>
       </section>

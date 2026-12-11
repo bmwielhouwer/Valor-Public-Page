@@ -1,12 +1,8 @@
 import Image from "next/image";
-import {
-  isPhysicalOffice,
-  OFFICES,
-  photoFor,
-  TELEHEALTH_LABEL,
-  type TeamMember,
-} from "@/lib/content";
-import OfficeLink from "./OfficeLink";
+import Link from "next/link";
+import { displayName, photoFor, titlesFor, type TeamMember } from "@/lib/content";
+import OfficeList from "./OfficeList";
+import StatusBadge from "./StatusBadge";
 
 export default function TeamCard({
   member,
@@ -21,39 +17,34 @@ export default function TeamCard({
       <div className="relative aspect-[4/5] w-full border-b-2 border-accent">
         <Image
           src={photo.src}
-          alt={member.alt ?? `Photo of ${member.name}`}
+          alt={`Photo of ${member.name}`}
           fill
           sizes="(min-width: 1280px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 45vw, 46vw"
           className="object-cover"
           style={{ objectPosition: member.focus ?? "50% 15%" }}
         />
       </div>
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <h3 className="text-base font-bold text-text sm:text-xl">{member.name}</h3>
-        {member.role ? (
-          <p className="mt-1 font-semibold text-accent-text">{member.role}</p>
-        ) : null}
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
+        <h2 className="text-base font-bold text-text sm:text-xl">{displayName(member)}</h2>
+        <p className="text-sm text-muted">{titlesFor(member).join(", ")}</p>
         {member.offices?.length ? (
-          <p className="mt-2 text-sm text-text">
-            <span className="sr-only">Offices: </span>
-            {member.offices.map((id, i) => (
-              <span key={id}>
-                {i > 0 ? <span aria-hidden="true"> · </span> : null}
-                {isPhysicalOffice(id) ? (
-                  <OfficeLink office={OFFICES[id]} show="name" className="text-accent-text" />
-                ) : (
-                  TELEHEALTH_LABEL
-                )}
-              </span>
-            ))}
-          </p>
+          <OfficeList
+            offices={member.offices}
+            className="text-sm text-text"
+            linkClassName="text-accent-text"
+          />
         ) : null}
-        {member.status ? <p className="mt-1 text-sm text-muted">{member.status}</p> : null}
-        {member.bio ? (
-          <p className="mt-3 text-muted">{member.bio}</p>
-        ) : (
-          <p className="mt-3 text-sm italic text-muted">Role and bio coming soon.</p>
-        )}
+        {member.status ? (
+          <div>
+            <StatusBadge status={member.status} />
+          </div>
+        ) : null}
+        <Link
+          href={`/team/${member.slug}`}
+          className="mt-auto inline-flex min-h-6 items-center pt-2 text-sm font-semibold text-accent-text underline underline-offset-2"
+        >
+          View profile<span className="sr-only">: {member.name}</span>
+        </Link>
       </div>
     </li>
   );

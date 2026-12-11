@@ -1,5 +1,11 @@
 import manifest from "@/public/team/manifest.json";
 
+/**
+ * Owners are deciding whether equine therapy continues. Every equine section,
+ * fee, grant mention, and equine sentence in a bio must check this flag.
+ */
+export const SHOW_EQUINE = true;
+
 /* ------------------------------------------------------------------ */
 /* Offices                                                             */
 /* ------------------------------------------------------------------ */
@@ -45,67 +51,309 @@ export function isPhysicalOffice(id: OfficeId): id is PhysicalOfficeId {
 }
 
 /* ------------------------------------------------------------------ */
+/* Practice                                                            */
+/* ------------------------------------------------------------------ */
+
+export const PRACTICE = {
+  phone: { display: "252-631-8150", tel: "tel:+12526318150", label: "Call or text" },
+  fax: "252-458-2265",
+  hours: {
+    days: "Tuesday to Saturday, 9 AM to 6 PM",
+    closed: "Closed Sunday and Monday",
+    evenings: "Evening appointments available with some clinicians",
+  },
+  crisis:
+    "Current clients: contact your provider directly. If you are in crisis, call or text 988. Veterans: dial 988 then press 1, or text 838255. In an emergency, call 911.",
+} as const;
+
+/** Directions shown with an office. Not every office has them. */
+export const OFFICE_DIRECTIONS: Partial<Record<PhysicalOfficeId, string>> = {
+  grantsboro: "The main office is the house at the end of the drive.",
+  jacksonville:
+    "The sign out front is for a realtor office. Use the side door by the ramp and stairs.",
+};
+
+/* ------------------------------------------------------------------ */
+/* Fees and insurance                                                  */
+/* ------------------------------------------------------------------ */
+
+export type FeeLine = { label: string; amount: string; note?: string };
+
+export const FEES: FeeLine[] = [
+  {
+    label: "New client first session (self-pay)",
+    amount: "$150",
+    note: "Military, veterans, and first responders: $100",
+  },
+  { label: "Follow-up session (self-pay)", amount: "$100" },
+];
+
+/** Only shown when SHOW_EQUINE is true. */
+export const EQUINE_FEE: FeeLine = {
+  label: "Equine Specialist fee",
+  amount: "$50",
+  note: "May not be covered by insurance. Waived for VA Community Care clients.",
+};
+
+/** Only shown when SHOW_EQUINE is true. */
+export const VETERAN_GRANT = {
+  title: "Veteran Trauma Therapy Grant",
+  text: "Eligible veterans may receive up to 8 weekly equine-assisted sessions (individual, couples, or family) at no cost.",
+} as const;
+
+export const INSURANCE = {
+  accepted: [
+    "Aetna",
+    "Blue Cross Blue Shield",
+    "Medcost",
+    "Optum / VA Community Care",
+    "TRICARE (direct referral only)",
+  ],
+  medicaid: "If Medicaid is primary or secondary, sessions are billed as self-pay.",
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Team                                                                */
 /* ------------------------------------------------------------------ */
 
 type Slug = keyof typeof manifest;
 
+/** A bio sentence. Equine sentences only render when SHOW_EQUINE is true. */
+type BioSentence = { text: string; equine?: boolean };
+
+/** A title line. Equine lines only render when SHOW_EQUINE is true. */
+type TitleLine = { text: string; equine?: boolean };
+
 export type TeamMember = {
   slug: Slug;
   name: string;
-  /** Title and credentials, exactly as the practice wants them shown. TODO: fill in. */
-  role?: string;
-  /** Short bio. TODO: fill in. */
-  bio?: string;
-  /** Where they see clients. Only set when the practice has confirmed it. */
+  credentials?: string;
+  titles: TitleLine[];
   offices?: OfficeId[];
-  /** Availability status, exactly as the practice wants it shown. */
+  ages?: string;
   status?: string;
+  /** Written only from facts the practice supplied. Empty means no bio paragraph. */
+  bio?: BioSentence[];
   /** CSS object-position for the 4:5 crop. Defaults to keeping faces near the top. */
   focus?: string;
-  /** Describes the photo for animals; people get "Photo of <name>". */
-  alt?: string;
 };
 
-// Names come from the photo file names on the old site. Roles and bios are
-// intentionally empty until the practice supplies them.
-export const PEOPLE: TeamMember[] = [
-  { slug: "kenneth-palmer", name: "Kenneth Palmer" },
+const t = (...lines: string[]): TitleLine[] => lines.map((text) => ({ text }));
+
+export const TEAM: TeamMember[] = [
+  {
+    slug: "kenneth-palmer",
+    name: "Kenneth Palmer",
+    credentials: "MSW, LCSW, PGTC",
+    titles: t("Founder and Co-owner", "Director of EMDR and Trauma Therapy Services"),
+    offices: ["grantsboro", "jacksonville", "telehealth"],
+    ages: "Teens and adults",
+    status: "Case-by-case or direct referral only",
+    bio: [
+      {
+        text: "Kenneth Palmer served 15 years as a U.S. Navy Independent Duty Corpsman with Marine Corps units, including four deployments to Iraq, Afghanistan, and Sicily, and has been a volunteer firefighter for more than 10 years.",
+      },
+      {
+        text: "Kenneth is EMDR certified, an approved EMDR consultant, and trained in FLASH and A-TIP.",
+      },
+      {
+        text: "Kenneth is also an EAGALA certified Mental Health Professional and Equine Specialist with military designation.",
+        equine: true,
+      },
+      {
+        text: "Kenneth holds a B.S. from George Washington University, an MSW from the University of New England, and a Post Graduate Trauma Certificate from the University of Tennessee.",
+      },
+    ],
+  },
   {
     slug: "michael-mcclain",
     name: "Michael McClain",
+    credentials: "MSW, LCSW",
+    titles: t("Co-owner", "Director of Cognitive Behavioral Therapy Services"),
     offices: ["grantsboro", "jacksonville", "telehealth"],
+    ages: "Children, adolescents, adults, and families",
     status: "Case-by-case or direct referral only",
+    bio: [
+      { text: "Michael McClain is a U.S. Navy veteran and former Navy medical officer." },
+      {
+        text: "Michael treats PTSD, depression, mood and anxiety disorders, substance use, relationship conflict, and combat and sexual trauma.",
+      },
+      {
+        text: "Michael holds a BSW from Florida State University and an MSW from the University of South Florida.",
+      },
+    ],
   },
-  { slug: "casey-bennington-palmer", name: "Casey Bennington-Palmer" },
-  { slug: "bethany-hart", name: "Bethany Hart" },
-  { slug: "todd-erler", name: "Todd Erler" },
-  { slug: "danielle-poteat", name: "Danielle Poteat" },
-  { slug: "jacobia-evans", name: "Jacobia Evans" },
-  { slug: "rosemary-curry", name: "Rosemary Curry" },
-  { slug: "mckenzie-may", name: "McKenzie May" },
-  { slug: "jessica-brandau", name: "Jessica Brandau" },
-  { slug: "lukas-weygoldt", name: "Lukas Weygoldt" },
-  { slug: "brian-wielhouwer", name: "Brian Wielhouwer" },
-  { slug: "molly-stuelke", name: "Molly Stuelke" },
+  {
+    slug: "bethany-hart",
+    name: "Bethany Hart",
+    credentials: "MSW, LCSW",
+    titles: t("Clinical Therapist", "Morganton Site Supervisor"),
+    offices: ["morganton", "telehealth"],
+    ages: "Children, adolescents, adults, couples, and families",
+    status: "Accepting new clients",
+    bio: [
+      { text: "Bethany Hart holds a BA in Psychology and an MSW from UNC Wilmington." },
+      {
+        text: "Bethany's primary approach is EMDR, alongside CBT, TF-CBT, and Motivational Interviewing.",
+      },
+      {
+        text: "Bethany treats abuse and trauma and serves military members, first responders, and law enforcement in Western North Carolina.",
+      },
+    ],
+  },
+  {
+    slug: "todd-erler",
+    name: "Todd Erler",
+    credentials: "MSW, LCSWA",
+    titles: t("Clinical Therapist"),
+    offices: ["grantsboro", "jacksonville", "telehealth"],
+    ages: "Kids and adults",
+    status: "Limited openings",
+    bio: [
+      {
+        text: "Todd Erler served 22 years in the U.S. Marine Corps and retired as a Master Sergeant.",
+      },
+      { text: "Todd holds an MSW from Walden University." },
+      {
+        text: "Todd works with veterans, first responders, people living with complex trauma, and clients for whom therapy has not worked before.",
+      },
+      { text: "Todd's practice is LGBTQIA+ affirming." },
+    ],
+  },
+  {
+    slug: "danielle-poteat",
+    name: "Danielle Poteat",
+    credentials: "MSW, LCSWA",
+    titles: t("Clinical Therapist"),
+    offices: ["morganton", "telehealth"],
+    ages: "Adults",
+    status: "Accepting new clients",
+    bio: [
+      { text: "Danielle Poteat holds a BSW and an MSW from UNC Wilmington." },
+      { text: "Danielle's work draws on TF-CBT, CBT, and Motivational Interviewing." },
+      { text: "Danielle focuses on military veterans and first responders." },
+    ],
+  },
+  {
+    slug: "jacobia-evans",
+    name: "Jacobia Evans",
+    credentials: "LCMHC",
+    titles: t("Clinical Therapist"),
+    offices: ["jacksonville", "telehealth"],
+    ages: "Children, adolescents, adults, and families",
+    status: "Accepting new clients",
+    bio: [
+      {
+        text: "Jacobia Evans holds an MS in Clinical Mental Health Counseling from North Carolina A&T State University.",
+      },
+      {
+        text: "Jacobia has more than 10 years of experience in outpatient, acute behavioral health, family, and school settings.",
+      },
+      {
+        text: "Jacobia works with anxiety, depression, trauma, life transitions, and family conflict, using a culturally responsive, trauma-informed approach.",
+      },
+    ],
+  },
+  {
+    slug: "rosemary-curry",
+    name: "Rosemary Curry",
+    credentials: "ANP, PMHNP",
+    titles: t("Psychiatric Nurse Practitioner (medication management)"),
+    offices: ["grantsboro", "telehealth"],
+    status: "Accepting new clients",
+    bio: [
+      {
+        text: "Rosemary Curry is dual certified as an Adult Health Nurse Practitioner and a Psychiatric Mental Health Nurse Practitioner.",
+      },
+      { text: "Rosemary provides medication management." },
+      {
+        text: "Rosemary has practiced in the New Bern area for more than 20 years, much of that time serving veterans.",
+      },
+      { text: "Rosemary is also EAGALA trained.", equine: true },
+    ],
+  },
+  {
+    slug: "molly-stuelke",
+    name: "Molly Stuelke",
+    credentials: "MA, LMFT",
+    titles: t("Clinical Therapist"),
+    offices: ["telehealth"],
+    ages: "Kids, adults, couples, and families",
+    status: "Not currently accepting new clients",
+    bio: [
+      { text: "Molly Stuelke is a military spouse." },
+      {
+        text: "Molly holds an MA in Marriage and Family Therapy from Capella University.",
+      },
+      { text: "Molly takes a systemic approach to therapy and is EMDR trained." },
+      { text: "Molly is also an EAGALA Equine Specialist.", equine: true },
+    ],
+  },
+  {
+    slug: "mckenzie-may",
+    name: "McKenzie May",
+    credentials: "MSW, LCSWA pending",
+    titles: [{ text: "Clinical Therapy Intern" }, { text: "Equine Specialist", equine: true }],
+    offices: ["grantsboro", "telehealth"],
+    status: "Accepting new clients",
+    bio: [
+      {
+        text: "McKenzie May holds a B.S. in Animal Science from the University of New Hampshire and an M.S. in Veterinary Medicine from the University of Florida.",
+      },
+      { text: "McKenzie also holds an MSW." },
+      { text: "McKenzie's focus is on veterans." },
+    ],
+  },
+  {
+    slug: "jessica-brandau",
+    name: "Jessica Brandau",
+    titles: t("Practice Manager", "General Therapy Intern (BSW student)"),
+  },
+  {
+    slug: "lukas-weygoldt",
+    name: "Lukas Weygoldt",
+    titles: t("General Therapy Intern (MSW student)"),
+  },
+  {
+    slug: "brian-wielhouwer",
+    name: "Brian Wielhouwer",
+    titles: t("General Intern (BSW student)"),
+  },
 ];
 
-export const ANIMALS: TeamMember[] = [
-  {
-    slug: "lil-bit",
-    name: "Lil Bit",
-    focus: "50% 0%",
-    alt: "Lil Bit, a tabby cat, sitting on a saddle",
-  },
-  {
-    slug: "harvest",
-    name: "Harvest",
-    focus: "20% 60%",
-    alt: "Harvest, a gray and white cat, lying in the grass in front of a barn",
-  },
-];
+/* ------------------------------------------------------------------ */
+/* Helpers                                                             */
+/* ------------------------------------------------------------------ */
+
+export function getMember(slug: string): TeamMember | undefined {
+  return TEAM.find((m) => m.slug === slug);
+}
+
+export function displayName(m: TeamMember): string {
+  return m.credentials ? `${m.name}, ${m.credentials}` : m.name;
+}
+
+export function titlesFor(m: TeamMember): string[] {
+  return m.titles.filter((l) => SHOW_EQUINE || !l.equine).map((l) => l.text);
+}
+
+export function bioFor(m: TeamMember): string | undefined {
+  const text = (m.bio ?? [])
+    .filter((b) => SHOW_EQUINE || !b.equine)
+    .map((b) => b.text)
+    .join(" ");
+  return text || undefined;
+}
 
 export function photoFor(slug: Slug) {
-  const m = manifest[slug];
-  return { src: `/team/${m.file}`, width: m.width, height: m.height };
+  const f = manifest[slug];
+  return { src: `/team/${f.file}`, width: f.width, height: f.height };
 }
+
+export const FILTERS: { id: "all" | OfficeId; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "grantsboro", label: "Grantsboro" },
+  { id: "jacksonville", label: "Jacksonville" },
+  { id: "morganton", label: "Morganton" },
+  { id: "telehealth", label: TELEHEALTH_LABEL },
+];

@@ -1,6 +1,7 @@
 import AppointmentButton from "@/components/AppointmentButton";
 import Crest from "@/components/Crest";
 import PhoneLink from "@/components/PhoneLink";
+import { SHOW_EQUINE } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -11,8 +12,9 @@ export default function Home() {
             Trauma therapy for veterans, first responders, and survivors in eastern North Carolina
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-dark-muted">
-            Specialized trauma therapy, including EMDR and equine-assisted psychotherapy, in
-            Grantsboro, Jacksonville, Morganton, and by telehealth.
+            {SHOW_EQUINE
+              ? "Specialized trauma therapy, including EMDR and equine-assisted psychotherapy, in Grantsboro, Jacksonville, Morganton, and by telehealth."
+              : "Specialized trauma therapy, including EMDR, in Grantsboro, Jacksonville, Morganton, and by telehealth."}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
             <AppointmentButton variant="accent" />

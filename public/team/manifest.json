@@ -9,11 +9,6 @@
     "width": 731,
     "height": 731
   },
-  "casey-bennington-palmer": {
-    "file": "casey-bennington-palmer.jpg",
-    "width": 683,
-    "height": 683
-  },
   "bethany-hart": {
     "file": "bethany-hart.jpg",
     "width": 2064,
@@ -63,15 +58,5 @@
     "file": "molly-stuelke.jpg",
     "width": 1536,
     "height": 1536
-  },
-  "lil-bit": {
-    "file": "lil-bit.jpg",
-    "width": 526,
-    "height": 701
-  },
-  "harvest": {
-    "file": "harvest.jpg",
-    "width": 2259,
-    "height": 2259
   }
 }

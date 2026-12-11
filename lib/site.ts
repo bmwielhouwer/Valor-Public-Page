@@ -1,9 +1,12 @@
+import { PRACTICE } from "./content";
+
 export const APPOINTMENT_URL =
   "https://secure.therasoftonline.com/TMS/PreRegistration.aspx?Type=EN&CompanyCode=75055058060062062&CNID=63055057054059063&CNEN=Y";
 
-export const PHONE_DISPLAY = "252-631-8150";
-export const PHONE_TEL = "tel:+12526318150";
-export const FAX_DISPLAY = "252-458-2265";
+// Contact facts live in lib/content.ts; these aliases keep existing imports working.
+export const PHONE_DISPLAY = PRACTICE.phone.display;
+export const PHONE_TEL = PRACTICE.phone.tel;
+export const FAX_DISPLAY = PRACTICE.fax;
 
 export const NAV_ITEMS = [
   { href: "/", label: "Home" },
