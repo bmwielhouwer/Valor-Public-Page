@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MEMORIAL } from "@/lib/content";
+import { MEMORIAL_SHOWN, SHOW_EQUINE } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "In Memoriam",
-  description:
-    "Remembering the therapy dog and therapy horses who were part of our practice and part of the healing that happened here.",
+  description: SHOW_EQUINE
+    ? "Remembering the therapy dog and therapy horses who were part of our practice and part of the healing that happened here."
+    : "Remembering the therapy animals who were part of our practice and part of the healing that happened here.",
 };
 
 export default function Page() {
@@ -19,7 +20,7 @@ export default function Page() {
       </p>
 
       <ul className="mt-12 grid gap-8 md:grid-cols-2">
-        {MEMORIAL.map((m) => (
+        {MEMORIAL_SHOWN.map((m) => (
           <li key={m.name}>
             <article
               aria-labelledby={`memorial-${m.name.toLowerCase()}`}
