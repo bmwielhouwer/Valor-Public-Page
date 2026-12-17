@@ -544,10 +544,10 @@ export const FILTERS: { id: "all" | OfficeId; label: string }[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* In Memoriam. Always shown; not controlled by SHOW_EQUINE.           */
+/* In Memoriam. Always shown in full; not controlled by SHOW_EQUINE.   */
 /* ------------------------------------------------------------------ */
 
-export type Memorial = { name: string; born: number; died: number; text: string; photo: string; horse?: boolean };
+export type Memorial = { name: string; born: number; died: number; text: string; photo: string };
 
 export const MEMORIAL: Memorial[] = [
   {
@@ -559,7 +559,6 @@ export const MEMORIAL: Memorial[] = [
   },
   {
     name: "Onyx",
-    horse: true,
     photo: "/memorial/onyx.jpg",
     born: 2004,
     died: 2022,
@@ -567,7 +566,6 @@ export const MEMORIAL: Memorial[] = [
   },
   {
     name: "Red",
-    horse: true,
     photo: "/memorial/red.jpg",
     born: 1994,
     died: 2022,
@@ -575,7 +573,6 @@ export const MEMORIAL: Memorial[] = [
   },
   {
     name: "Sunny",
-    horse: true,
     photo: "/memorial/sunny.jpg",
     born: 1997,
     died: 2024,
@@ -583,13 +580,9 @@ export const MEMORIAL: Memorial[] = [
   },
   {
     name: "Perry",
-    horse: true,
     photo: "/memorial/perry.jpg",
     born: 2004,
     died: 2024,
     text: "A former lesson horse who joined us in retirement, Perry was known for his affectionate and curious nature, and he greeted everyone who came to the barn.",
   },
 ];
-
-/** Tributes shown on the site. Horse tributes follow SHOW_EQUINE. */
-export const MEMORIAL_SHOWN = MEMORIAL.filter((m) => SHOW_EQUINE || !m.horse);
