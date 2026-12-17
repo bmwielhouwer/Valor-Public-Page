@@ -586,3 +586,12 @@ export const MEMORIAL: Memorial[] = [
     text: "A former lesson horse who joined us in retirement, Perry was known for his affectionate and curious nature, and he greeted everyone who came to the barn.",
   },
 ];
+
+/** Order of cards on /team. Same as TEAM except Todd Erler comes before Bethany Hart. */
+const TEAM_PAGE_ORDER_OVERRIDE: Record<string, string> = {
+  "bethany-hart": "todd-erler",
+  "todd-erler": "bethany-hart",
+};
+export const TEAM_PAGE: TeamMember[] = TEAM.map(
+  (m) => TEAM.find((x) => x.slug === TEAM_PAGE_ORDER_OVERRIDE[m.slug]) ?? m,
+);
