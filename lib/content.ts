@@ -258,6 +258,7 @@ export type TeamMember = {
   /** Audience pages that list this clinician under "Clinicians who focus on this work". */
   audiences?: AudienceId[];
   /** Services this member provides. Telehealth is derived from offices, not listed here. */
+  /** Specialties. For EMDR and CBT every therapist provides the service; this marks the ones it is a specialty for. */
   services?: Exclude<ServiceSlug, "telehealth">[];
   name: string;
   credentials?: string;
@@ -499,7 +500,25 @@ export function membersForService(slug: ServiceSlug): TeamMember[] {
   if (slug === "telehealth") {
     return TEAM.filter((m) => m.role !== "staff" && m.offices?.includes("telehealth"));
   }
+  if (isOfferedByAllTherapists(slug)) {
+    const therapists = TEAM.filter((m) => m.role === "therapist");
+    return [
+      ...therapists.filter((m) => isSpecialty(m, slug)),
+      ...therapists.filter((m) => !isSpecialty(m, slug)),
+    ];
+  }
   return TEAM.filter((m) => m.services?.includes(slug));
+}
+
+/** Services every therapist provides. Each therapist still has their own specialties. */
+const ALL_THERAPIST_SERVICES: ServiceSlug[] = ["emdr", "cbt"];
+
+export function isOfferedByAllTherapists(slug: ServiceSlug) {
+  return ALL_THERAPIST_SERVICES.includes(slug);
+}
+
+export function isSpecialty(member: TeamMember, slug: ServiceSlug) {
+  return (member.services as ServiceSlug[] | undefined)?.includes(slug) ?? false;
 }
 
 /** Therapists go in clinician grids; prescribers get their own Medication management block. */

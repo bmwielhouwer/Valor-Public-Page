@@ -1,6 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { membersForService, splitByRole, type ServiceSlug } from "@/lib/content";
+import {
+  getService,
+  isOfferedByAllTherapists,
+  isSpecialty,
+  membersForService,
+  splitByRole,
+  type ServiceSlug,
+} from "@/lib/content";
 import AppointmentButton from "./AppointmentButton";
 import PhoneLink from "./PhoneLink";
 import PrescriberBlock from "./PrescriberBlock";
@@ -45,6 +52,8 @@ export default function ServicePage({
   const { therapists, prescribers } = splitByRole(membersForService(slug));
   const grid = prescriberIsProvider ? prescribers : therapists;
   const block = prescriberIsProvider ? [] : prescribers;
+  const showSpecialty = isOfferedByAllTherapists(slug);
+  const specialtyLabel = `${getService(slug)?.short} specialty`;
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 md:pt-14">
@@ -69,12 +78,18 @@ export default function ServicePage({
           <h2 id="clinicians-heading" className="text-2xl font-bold text-primary md:text-3xl">
             Clinicians who provide this
           </h2>
+          {showSpecialty ? (
+            <p className="mt-3 max-w-3xl text-muted">
+              Each therapist has approaches they focus on most. Those marked {specialtyLabel} are listed first.
+            </p>
+          ) : null}
           <ul className="mt-8 flex flex-wrap gap-4 sm:gap-6">
             {grid.map((m) => (
               <TeamCard
                 key={m.slug}
                 member={m}
                 headingLevel="h3"
+                badge={showSpecialty && isSpecialty(m, slug) ? specialtyLabel : undefined}
                 className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
               />
             ))}

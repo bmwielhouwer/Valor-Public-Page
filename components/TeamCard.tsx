@@ -8,10 +8,13 @@ export default function TeamCard({
   member,
   className = "",
   headingLevel = "h2",
+  badge,
 }: {
   member: TeamMember;
   className?: string;
   headingLevel?: "h2" | "h3";
+  /** Optional label shown under the titles, e.g. "EMDR specialty". */
+  badge?: string;
 }) {
   const Heading = headingLevel;
   const photo = photoFor(member.slug);
@@ -30,6 +33,11 @@ export default function TeamCard({
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-5">
         <Heading className="text-base font-bold text-text sm:text-xl">{displayName(member)}</Heading>
         <p className="text-sm text-muted">{titlesFor(member).join(", ")}</p>
+        {badge ? (
+          <div>
+            <StatusBadge status={badge} />
+          </div>
+        ) : null}
         {member.offices?.length ? (
           <OfficeList
             offices={member.offices}
