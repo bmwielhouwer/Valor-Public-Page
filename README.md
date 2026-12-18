@@ -1,8 +1,9 @@
-# Valor Horses for Heroes — preview site
+# Valor Horses for Heroes
 
-Next.js (App Router) + TypeScript + Tailwind CSS. **Preview build for owner approval. Not the live site.**
+Next.js (App Router) + TypeScript + Tailwind CSS. Site for valorhorses.com.
 
-- Indexing blocked three ways: `robots` metadata in `app/layout.tsx`, `X-Robots-Tag` header in `next.config.ts`, and `app/robots.ts` (disallow all).
+- Indexing allowed. `app/robots.ts` points crawlers at `app/sitemap.ts`. Old Wix URLs redirect in `next.config.ts`.
+- Practice facts and page copy live in `lib/content.ts`. `SHOW_EQUINE` lives in `lib/flags.ts`.
 - No database, no forms, no analytics, no tracking.
 - Design tokens live in `app/globals.css` (`:root`). Swap in the logo colors there; components only use the variables.
 - Site constants (appointment URL, phone, nav, offices) live in `lib/site.ts`.

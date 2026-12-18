@@ -88,7 +88,7 @@ export default function SiteFooter() {
         </nav>
       </div>
       <p className="mx-auto max-w-7xl px-4 pb-8 text-sm text-dark-muted">
-        © 2026 Valor Horses for Heroes. Preview build.
+        © 2026 Valor Horses for Heroes.
       </p>
     </footer>
   );

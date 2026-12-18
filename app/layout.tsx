@@ -17,14 +17,13 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://valorhorses.com"),
   title: {
     default: "Valor Horses for Heroes",
     template: "%s | Valor Horses for Heroes",
   },
   description:
     "Trauma therapy for veterans, first responders, and survivors in eastern North Carolina.",
-  // Preview build: never index.
-  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

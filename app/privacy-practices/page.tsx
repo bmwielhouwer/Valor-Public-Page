@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Blank, Email, ExternalLink, Item, LegalShell, List, P, Phone, Section, Sub } from "@/components/Legal";
+import { Email, ExternalLink, Item, LegalShell, List, P, Phone, Section, Sub } from "@/components/Legal";
 import OfficeLink from "@/components/OfficeLink";
 import PrintButton from "@/components/PrintButton";
-import { OFFICES, PRACTICE } from "@/lib/content";
+import { OFFICES, PRACTICE, PRIVACY_NOTICE } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Notice of Privacy Practices",
@@ -12,14 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalShell
-      title="Notice of Privacy Practices"
-      before={
-        <p className="mb-6 inline-block rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-muted">
-          Pending owner review
-        </p>
-      }
-    >
+    <LegalShell title="Notice of Privacy Practices">
       <div className="mt-6">
         <PrintButton label="Print this notice" />
       </div>
@@ -216,7 +209,7 @@ export default function Page() {
       <Section id="contact" title="Contact">
         <dl className="mt-4 space-y-2 leading-relaxed text-text">
           <div>
-            <dt className="inline font-semibold">Privacy Officer:</dt> <dd className="inline"><Blank>NAME</Blank></dd>
+            <dt className="inline font-semibold">Privacy Officer:</dt> <dd className="inline">{PRIVACY_NOTICE.officer}</dd>
           </div>
           <div>
             <dt className="inline font-semibold">Phone:</dt> <dd className="inline"><Phone /></dd>
@@ -231,7 +224,7 @@ export default function Page() {
             </dd>
           </div>
           <div>
-            <dt className="inline font-semibold">Effective date:</dt> <dd className="inline"><Blank>DATE</Blank></dd>
+            <dt className="inline font-semibold">Effective date:</dt> <dd className="inline">{PRIVACY_NOTICE.effectiveDate}</dd>
           </div>
         </dl>
       </Section>

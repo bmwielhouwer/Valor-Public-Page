@@ -1,10 +1,8 @@
 import manifest from "@/public/team/manifest.json";
 
-/**
- * Owners are deciding whether equine therapy continues. Every equine section,
- * fee, grant mention, and equine sentence in a bio must check this flag.
- */
-export const SHOW_EQUINE = false;
+import { SHOW_EQUINE } from "./flags";
+
+export { SHOW_EQUINE };
 
 /* ------------------------------------------------------------------ */
 /* Offices                                                             */
@@ -67,6 +65,12 @@ export const PRACTICE = {
   },
   crisis:
     "Current clients: contact your provider directly. If you are in crisis, call or text 988. Veterans: dial 988 then press 1, or text 838255. In an emergency, call 911.",
+} as const;
+
+/** Contact and effective date for the Notice of Privacy Practices. Owners approved this notice. */
+export const PRIVACY_NOTICE = {
+  officer: "Kenneth Palmer, MSW, LCSW",
+  effectiveDate: "December 18, 2026",
 } as const;
 
 /** Directions shown with an office. Not every office has them. */
