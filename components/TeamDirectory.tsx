@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FILTERS, TEAM_PAGE, type OfficeId } from "@/lib/content";
+import { FILTERS, TEAM, type OfficeId } from "@/lib/content";
 import TeamCard from "./TeamCard";
 
 export default function TeamDirectory() {
   const [filter, setFilter] = useState<"all" | OfficeId>("all");
-  const shown = filter === "all" ? TEAM_PAGE : TEAM_PAGE.filter((m) => m.offices?.includes(filter));
+  const shown = filter === "all" ? TEAM : TEAM.filter((m) => m.offices?.includes(filter));
   const label = FILTERS.find((f) => f.id === filter)?.label;
 
   return (

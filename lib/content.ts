@@ -324,27 +324,6 @@ export const TEAM: TeamMember[] = [
     ],
   },
   {
-    slug: "bethany-hart",
-    role: "therapist",
-    services: ["emdr", "cbt"],
-    audiences: ["veterans", "first-responders", "survivors"],
-    name: "Bethany Hart",
-    credentials: "MSW, LCSW",
-    titles: t("Clinical Therapist", "Morganton Site Supervisor"),
-    offices: ["morganton", "telehealth"],
-    ages: "Children, adolescents, adults, couples, and families",
-    status: "Accepting new clients",
-    bio: [
-      { text: "Bethany Hart holds a BA in Psychology and an MSW from UNC Wilmington." },
-      {
-        text: "Bethany's primary approach is EMDR, alongside CBT, TF-CBT, and Motivational Interviewing.",
-      },
-      {
-        text: "Bethany treats abuse and trauma and serves military members, first responders, and law enforcement in Western North Carolina.",
-      },
-    ],
-  },
-  {
     slug: "todd-erler",
     role: "therapist",
     audiences: ["veterans", "first-responders"],
@@ -606,11 +585,105 @@ export const MEMORIAL: Memorial[] = [
   },
 ];
 
-/** Order of cards on /team. Same as TEAM except Todd Erler comes before Bethany Hart. */
-const TEAM_PAGE_ORDER_OVERRIDE: Record<string, string> = {
-  "bethany-hart": "todd-erler",
-  "todd-erler": "bethany-hart",
+/* ------------------------------------------------------------------ */
+/* For Professionals                                                   */
+/* ------------------------------------------------------------------ */
+
+export type ProfessionalPageId = "emdr-consultation" | "internships" | "continuing-education";
+
+export type ProfessionalPage = {
+  id: ProfessionalPageId;
+  href: `/professionals/${ProfessionalPageId}`;
+  title: string;
+  /** One line for the hub card and the page's meta description. */
+  summary: string;
 };
-export const TEAM_PAGE: TeamMember[] = TEAM.map(
-  (m) => TEAM.find((x) => x.slug === TEAM_PAGE_ORDER_OVERRIDE[m.slug]) ?? m,
-);
+
+export const PROFESSIONALS_HUB = {
+  title: "For Professionals",
+  intro: "Training and consultation for clinicians and students.",
+  description:
+    "Training and consultation for clinicians and students, including EMDR consultation, clinical internships, and continuing education.",
+} as const;
+
+export const PROFESSIONAL_PAGES: ProfessionalPage[] = [
+  {
+    id: "emdr-consultation",
+    href: "/professionals/emdr-consultation",
+    title: "EMDR Consultation and Certification",
+    summary:
+      "Consultation for therapists who have completed EMDRIA-approved basic training and are working toward EMDR certification.",
+  },
+  {
+    id: "internships",
+    href: "/professionals/internships",
+    title: "Clinical Internships",
+    summary:
+      "Supervised field placements for graduate and undergraduate social work and counseling students in a trauma-focused practice.",
+  },
+  {
+    id: "continuing-education",
+    href: "/professionals/continuing-education",
+    title: "Continuing Education",
+    summary:
+      "Continuing education trainings for mental health professionals, including EMDR-focused training, are in development.",
+  },
+];
+
+export function getProfessionalPage(id: ProfessionalPageId): ProfessionalPage {
+  return PROFESSIONAL_PAGES.find((p) => p.id === id)!;
+}
+
+export const EMDR_CONSULTATION = {
+  whoHeading: "Who it is for",
+  who: "Therapists who have completed EMDRIA-approved basic training and are working toward EMDR certification or want ongoing consultation.",
+  consultantHeading: "Your consultant",
+  consultantSlug: "kenneth-palmer" as Slug,
+  consultantName: "Kenneth Palmer, MSW, LCSW",
+  consultantCredentials: "EMDR Certified Therapist and EMDRIA Approved Consultant",
+  consultantBackground:
+    "Kenneth is a U.S. Navy veteran who served 15 years as an Independent Duty Corpsman with Marine Corps units and has been a volunteer firefighter for more than 10 years.",
+  coversHeading: "What consultation covers",
+  covers: [
+    "Case conceptualization",
+    "EMDR protocols",
+    "Cognitive interweaves",
+    "Dissociation and complex trauma",
+    "Ethics",
+  ],
+  formatHeading: "Format and fees",
+  format: "Contact us for current format, availability, and rates.",
+} as const;
+
+export const INTERNSHIPS = {
+  intro:
+    "Valor offers supervised field placements for social work and counseling students at the graduate and undergraduate level.",
+  settingHeading: "The setting",
+  setting:
+    "Interns train in a trauma-focused outpatient practice that serves veterans, active duty military, first responders, and survivors of trauma.",
+  exposureHeading: "Training exposure",
+  exposure: ["EMDR", "CBT", "IFS-informed therapy", "Play therapy", "Experiential approaches"],
+  /** Only listed when SHOW_EQUINE is true. */
+  equineExposure: "Equine-assisted psychotherapy (Eagala model)",
+  supervisionHeading: "Supervision",
+  supervision: "Interns receive individual and group supervision from licensed clinicians.",
+  applyHeading: "How to apply",
+  apply: "Email or call us with your program, degree level, and placement dates.",
+} as const;
+
+export function internshipExposure(): string[] {
+  return SHOW_EQUINE ? [...INTERNSHIPS.exposure, INTERNSHIPS.equineExposure] : [...INTERNSHIPS.exposure];
+}
+
+export const CONTINUING_EDUCATION = {
+  intro:
+    "Valor is developing continuing education trainings for mental health professionals, including EMDR-focused training. Dates, credit hours, and registration details will be posted here.",
+  notifyHeading: "Get notified",
+  notify: "Contact us to be notified when trainings are announced.",
+} as const;
+
+/** Heading and links for the For Professionals footer column. */
+export const PROFESSIONALS_FOOTER = {
+  heading: "For Professionals",
+  links: PROFESSIONAL_PAGES.map((p) => ({ href: p.href, label: p.title })),
+} as const;

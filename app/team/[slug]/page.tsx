@@ -8,6 +8,9 @@ import PhoneLink from "@/components/PhoneLink";
 import StatusBadge from "@/components/StatusBadge";
 import { bioFor, displayName, getMember, photoFor, TEAM, titlesFor } from "@/lib/content";
 
+// Wait for the full render on unknown slugs so notFound() sends a real 404 status.
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return TEAM.map((m) => ({ slug: m.slug }));
 }

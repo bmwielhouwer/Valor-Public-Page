@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Old Wix URLs.
+  async redirects() {
+    return [
+      { source: "/consultation", destination: "/professionals/emdr-consultation", permanent: true },
+      { source: "/interns", destination: "/professionals/internships", permanent: true },
+      { source: "/ceu", destination: "/professionals/continuing-education", permanent: true },
+    ];
+  },
   // Preview build: block indexing on every route.
   async headers() {
     return [

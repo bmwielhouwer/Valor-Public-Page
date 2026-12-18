@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Crest from "./Crest";
 import CrisisText from "./CrisisText";
-import { OFFICE_LIST, PRACTICE } from "@/lib/content";
+import { OFFICE_LIST, PRACTICE, PROFESSIONALS_FOOTER } from "@/lib/content";
 import { FAX_DISPLAY, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import OfficeLink from "./OfficeLink";
 
@@ -28,7 +28,7 @@ export default function SiteFooter() {
         </div>
       </section>
 
-      <div className="on-dark mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="on-dark mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Crest size={64} className="mb-4 h-16 w-16" />
           <h2 className="font-heading text-lg font-bold">Contact</h2>
@@ -62,6 +62,18 @@ export default function SiteFooter() {
             ))}
           </ul>
         </div>
+        <nav aria-label="For Professionals">
+          <h2 className="font-heading text-lg font-bold">{PROFESSIONALS_FOOTER.heading}</h2>
+          <ul className="mt-3 space-y-1">
+            {PROFESSIONALS_FOOTER.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="inline-flex min-h-6 items-center underline underline-offset-2">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-label="Legal">
           <h2 className="font-heading text-lg font-bold">Policies</h2>
           <ul className="mt-3 space-y-1">

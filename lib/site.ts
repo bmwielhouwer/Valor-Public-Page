@@ -16,4 +16,5 @@ export const NAV_ITEMS = [
   { href: "/team", label: "Team" },
   { href: "/locations", label: "Locations" },
   { href: "/fees-insurance", label: "Fees & Insurance" },
+  { href: "/professionals", label: "For Professionals" },
 ] as const;
