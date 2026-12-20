@@ -567,20 +567,6 @@ export const MEMORIAL: Memorial[] = [
     text: "One of the practice's first three horses, Onyx served in therapy sessions and riding lessons and helped lay the foundation for the work that followed.",
   },
   {
-    name: "Red",
-    photo: "/memorial/red.jpg",
-    born: 1994,
-    died: 2022,
-    text: "A former nationally ranked reining horse, Red found a second calling as a therapy horse, bringing steadiness and quiet patience to clients.",
-  },
-  {
-    name: "Sunny",
-    photo: "/memorial/sunny.jpg",
-    born: 1997,
-    died: 2024,
-    text: "Sunny came home to Valor in 2020 and became a trusted part of our trauma therapy work.",
-  },
-  {
     name: "Perry",
     photo: "/memorial/perry.jpg",
     born: 2004,
