@@ -115,6 +115,7 @@ export const INSURANCE = {
   accepted: [
     "Aetna",
     "Blue Cross Blue Shield",
+    "Cigna",
     "Medcost",
     "Optum / VA Community Care",
     "TRICARE (direct referral only)",
